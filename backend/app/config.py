@@ -11,11 +11,10 @@ class Settings(BaseSettings):
     LOG_MAX_SIZE_MB: int = 10
     LOG_BACKUP_COUNT: int = 5
 
-    # OpenAI-compatible chat completions endpoint.
-    AI_BASE_URL: str = "https://api.openai.com/v1"
+    AI_BASE_URL: str = "https://api.deepseek.com"
     AI_API_KEY: str = ""
-    AI_MODEL: str = "gpt-4o-mini"
-    AI_TIMEOUT_SECONDS: float = 60.0
+    AI_MODEL: str = "deepseek-v4-pro"
+    AI_TIMEOUT_SECONDS: float = 120.0
 
     FEISHU_WEBHOOK_URL: str = ""
     HTTP_TIMEOUT_SECONDS: float = 15.0

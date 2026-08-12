@@ -29,6 +29,8 @@ async def analyze_with_ai(payload: dict[str, Any]) -> str:
     url = f"{settings.AI_BASE_URL.rstrip('/')}/chat/completions"
     body = {
         "model": settings.AI_MODEL,
+        "thinking": {"type": "enabled"},
+        "reasoning_effort": "high",
         "temperature": 0.2,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -72,5 +74,4 @@ async def analyze_and_notify(payload: dict[str, Any]) -> None:
         await send_to_feishu(message)
         logger.info("Processed {} Alertmanager alerts", alert_count)
     except Exception:
-        # The webhook has already been acknowledged; retain the error in logs.
         logger.exception("Failed to analyze or notify Alertmanager payload")
